@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>View Product</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet"
+          href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+
+    <style>
+
+        body{
+            background:linear-gradient(135deg,#eef7ff,#d7ecff);
+            font-family:'Segoe UI',sans-serif;
+        }
+
+		.navbar{
+		    background: linear-gradient(90deg,#0d6efd,#00b4db) !important;
+		    box-shadow:0 5px 20px rgba(0,0,0,.2);
+		}
+
+		.navbar-brand img{
+		    transition:.4s;
+		}
+
+		.navbar-brand img:hover{
+		    transform:scale(1.08);
+		}
+
+		.navbar-nav .nav-link{
+		    color:white !important;
+		    font-size:17px;
+		    font-weight:600;
+		    transition:.3s;
+		}
+
+		.navbar-nav .nav-link:hover{
+		    color:#ffd54f !important;
+		    transform:translateY(-2px);
+		}
+
+		.nav-item{
+		    margin-left:12px;
+		}
+        .product-card{
+            margin-top:50px;
+            background:#fff;
+            border-radius:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+            padding:35px;
+            animation:fadeUp .8s;
+        }
+
+        .product-img{
+            width:100%;
+            max-width:320px;
+            border-radius:20px;
+            transition:.5s;
+        }
+
+        .product-img:hover{
+            transform:scale(1.08);
+        }
+
+        .price{
+            color:#0d6efd;
+            font-size:35px;
+            font-weight:bold;
+        }
+
+        .badge-custom{
+            background:#e8f3ff;
+            color:#0d6efd;
+            padding:8px 18px;
+            border-radius:30px;
+            font-size:15px;
+        }
+
+        .btn-cart{
+            background:linear-gradient(45deg,#007bff,#00c6ff);
+            color:white;
+            border:none;
+            border-radius:50px;
+            padding:12px 35px;
+            font-size:18px;
+            transition:.4s;
+        }
+
+        .btn-cart:hover{
+            transform:translateY(-4px);
+            box-shadow:0 10px 25px rgba(0,123,255,.4);
+            color:white;
+        }
+
+        .description{
+            color:#555;
+            line-height:1.8;
+        }
+
+        @keyframes fadeUp{
+
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+	    <div class="container-fluid px-4">
+
+	        <!-- Logo -->
+	        <a class="navbar-brand" th:href="@{/}">
+	            <img th:src="@{/images/logo.png}" height="40" alt="Logo">
+	        </a>
+
+	        <button class="navbar-toggler"
+	                type="button"
+	                data-toggle="collapse"
+	                data-target="#navbarSupportedContent"
+	                aria-controls="navbarSupportedContent"
+	                aria-expanded="false"
+	                aria-label="Toggle navigation">
+
+	            <span class="navbar-toggler-icon"></span>
+
+	        </button>
+
+	        <div class="collapse navbar-collapse justify-content-end"
+	             id="navbarSupportedContent">
+
+	            <ul class="navbar-nav">
+
+	                <li class="nav-item">
+	                    <a class="nav-link" th:href="@{/}">
+	                        <i class="fas fa-home"></i> Home
+	                    </a>
+	                </li>
+
+	                <li class="nav-item">
+	                    <a class="nav-link" th:href="@{/shop}">
+	                        <i class="fas fa-store"></i> Shop
+	                    </a>
+	                </li>
+
+	                <li class="nav-item" sec:authorize="isAnonymous()">
+	                    <a class="nav-link" th:href="@{/login}">
+	                        <i class="fas fa-sign-in-alt"></i> Login
+	                    </a>
+	                </li>
+
+	                <li class="nav-item" sec:authorize="isAuthenticated()">
+	                    <a class="nav-link" th:href="@{/logout}">
+	                        <i class="fas fa-sign-out-alt"></i> Logout
+	                    </a>
+	                </li>
+
+	                <li class="nav-item">
+	                    <a class="nav-link" th:href="@{/cart}">
+	                        <i class="fas fa-shopping-cart"></i>
+	                        Cart (<span th:text="${cartCount}">0</span>)
+	                    </a>
+	                </li>
+
+	            </ul>
+
+	        </div>
+
+	    </div>
+
+	</nav>
+
+	<style>
+	body{
+	    background:linear-gradient(135deg,#eef7ff,#d7ecff);
+	    font-family:'Segoe UI',sans-serif;
+	}
+
+	.navbar{
+	    background:linear-gradient(90deg,#0d6efd,#00b4db)!important;
+	    box-shadow:0 5px 20px rgba(0,0,0,.2);
+	    padding:10px 20px;
+	}
+
+	.navbar-brand{
+	    margin-right:auto;
+	}
+
+	.navbar-brand img{
+	    transition:.4s;
+	}
+
+	.navbar-brand img:hover{
+	    transform:scale(1.08);
+	}
+
+	.navbar-collapse{
+	    justify-content:flex-end;
+	}
+
+	.navbar-nav .nav-link{
+	    color:#fff!important;
+	    font-size:17px;
+	    font-weight:600;
+	    margin-left:15px;
+	    transition:.3s;
+	}
+
+	.navbar-nav .nav-link:hover{
+	    color:#ffd54f!important;
+	    transform:translateY(-2px);
+	}
+
+	.nav-item{
+	    margin-left:10px;
+	}
+	</style>
+
+
+<div class="container">
+
+    <div class="product-card">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-5 text-center">
+
+                <img class="product-img"
+                     th:src="@{${'/productImages/'+product.imageName}}">
+
+            </div>
+
+            <div class="col-md-7">
+
+                <span class="badge-custom">
+                    <i class="fas fa-capsules"></i>
+                    Medicine
+                </span>
+
+                <h2 class="mt-3"
+                    th:text="${product.name}"></h2>
+
+                <h5 class="text-muted">
+
+                    <i class="fas fa-tags"></i>
+
+                    <span th:text="${product.category.name}"></span>
+
+                </h5>
+
+                <h2 class="price">
+
+                    ₹ <span th:text="${product.price}"></span>
+
+                </h2>
+
+                <h5>
+
+                    <i class="fas fa-weight-hanging text-primary"></i>
+
+                    Weight :
+
+                    <span th:text="${product.weight}"></span>
+
+                    grams
+
+                </h5>
+
+                <p class="description"
+                   th:text="${product.description}"></p>
+
+                <a class="btn btn-cart"
+                   th:href="@{/addToCart/{id}(id=${product.id})}">
+
+                    <i class="fas fa-cart-plus"></i>
+
+                    Add To Cart
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

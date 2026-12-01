@@ -1,0 +1,215 @@
+
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+    <title>Document</title>
+	<style>	body {
+	    background: linear-gradient(110deg, #eaf3fa 0%, #d7e6fb 100%);
+	    font-family: 'Segoe UI', Arial, sans-serif;
+	    min-height: 100vh;
+	}
+
+	.navbar {
+	    background: #1769aa !important;
+	    box-shadow: 0 2px 12px #1c395d22;
+	}
+	.navbar-brand img {
+	    filter: drop-shadow(0 2px 6px #145c801b);
+	}
+	.navbar .nav-link {
+	    color: #fff !important;
+	    font-weight: 500;
+	    margin-left: 11px;
+	    letter-spacing: .5px;
+	    transition: color .2s;
+	}
+	.navbar .nav-link:hover {
+	    color: #ffd25a !important;
+	}
+
+	.container {
+	    background: #fff;
+	    margin-top: 46px;
+	    border-radius: 21px;
+	    box-shadow: 0 8px 32px #2b488319;
+	    padding: 40px 32px 24px 32px;
+	    animation: slide-bottom-in 0.8s;
+	}
+
+	@keyframes slide-bottom-in {
+	    from { opacity: 0; transform: translateY(80px);}
+	    to { opacity: 1; transform: none;}
+	}
+
+	/* Add Category Button */
+	.btn-primary {
+	    background: linear-gradient(90deg, #228ad3 70%, #65e3fe);
+	    border: none;
+	    border-radius: 10px;
+	    font-weight: 600;
+	    box-shadow: 0 2px 18px #228ad328;
+	    padding: 9px 28px;
+	    margin-bottom: 16px;
+	    transition: background .19s, transform .18s, box-shadow .21s;
+	}
+
+	.btn-primary:hover, .btn-primary:focus {
+	    background: linear-gradient(90deg, #65e3fe 80%, #228ad3);
+	    color: #fff;
+	    transform: scale(1.04);
+	    box-shadow: 0 6px 30px #228ad340;
+	}
+
+	.table {
+	    margin-top: 16px;
+	    border-radius: 15px;
+	    overflow: hidden;
+	    box-shadow: 0 4px 24px #1877c570;
+	    animation: fade-in-table 1s cubic-bezier(.86, .01, .44, 1.05);
+	}
+
+	@keyframes fade-in-table {
+	    from { opacity: 0; filter: blur(3px);}
+	    to { opacity: 1; filter: none;}
+	}
+
+	.thead-light th {
+	    background: linear-gradient(90deg, #e5f3fd, #d2e2fd 80%);
+	    color: #1769aa;
+	    font-weight: 700;
+	    letter-spacing: .8px;
+	    border: none;
+	}
+
+	.table th, .table td {
+	    vertical-align: middle !important;
+	    border-top: none;
+	    font-size: 1.03rem;
+	    transition: background 0.19s;
+	    background: #f6fbff;
+	}
+	.table tbody tr {
+	    transition: background .2s;
+	}
+	.table tbody tr:hover {
+	    background: #e6f3ff!important;
+	    animation: row-glow 0.5s;
+	}
+
+	@keyframes row-glow {
+	    0%   { background: #ecf6ff; }
+	    100% { background: #e6f3ff; }
+	}
+
+	/* Delete and Update buttons with animation */
+	.btn-danger, .btn-warning {
+	    min-width: 86px;
+	    border-radius: 8px;
+	    font-weight: 500;
+	    letter-spacing: .7px;
+	    margin: 2px 4px;
+	    box-shadow: 0 2px 11px #101e240a;
+	    transition: background .2s, color .2s, transform .16s, box-shadow .2s;
+	}
+
+	.btn-danger {
+	    background: linear-gradient(90deg, #e05656, #ff8084 85%);
+	    border: none;
+	}
+	.btn-danger:hover, .btn-danger:focus {
+	    background: linear-gradient(90deg, #ff8084, #e05656 90%);
+	    color: #fff;
+	    transform: scale(1.07) rotate(-2deg);
+	    box-shadow: 0 6px 20px #e056566a;
+	}
+
+	.btn-warning {
+	    background: linear-gradient(90deg, #fecb6e 64%, #fdc92e 90%);
+	    color: #5b4100;
+	    border: none;
+	}
+	.btn-warning:hover, .btn-warning:focus {
+	    background: linear-gradient(90deg, #fdc92e, #fecb6e 90%);
+	    color: #433100;
+	    transform: scale(1.07) rotate(2deg);
+	    box-shadow: 0 6px 18px #dbb80067;
+	}
+
+	@media (max-width: 991px) {
+	    .container {
+	        padding: 18px 2vw;
+	        margin-top: 23px;
+	    }
+	    .table {
+	        font-size: .97rem;
+	    }
+	}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light" >
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img th:src="@{/images/logo.png}"  src="../static/images/logo.png" width="auto" height="40" class="d-inline-block align-top" alt=""/>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto"></ul>
+            <ul class="navbar-nav">
+                <li class="nav-item active">
+                    <a class="nav-link" th:href="@{/admin}" href="#">admin-home</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" th:href="@{/logout}" href="#">logout</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+<div class="container">
+
+    <a th:href="@{/admin/categories/add}" style="margin: 20px 0" class="btn btn-primary">Add Category</a>
+    <table class="table">
+        <thead class="thead-light">
+        <tr>
+            <th scope="col">SN</th>
+            <th scope="col">Category Name</th>
+            <th scope="col">Delete</th>
+            <th scope="col">Update</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:each="category, iStat : ${categories}">
+            <th scope="row" th:text="${iStat.index + 1}">1</th>
+            <td th:text="${category.name}">Larry</td>
+
+            <td><a href="" th:href="@{/admin/categories/delete/{id}(id=${category.id})}" class="btn btn-danger">Delete</a></td>
+            <td><a href="" th:href="@{/admin/categories/update/{id}(id=${category.id})}" class="btn btn-warning">Update</a></td>
+
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+</body>
+</html>

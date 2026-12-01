@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+    <title>Document</title>
+	<style>	body {
+	    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+	    font-family: 'Segoe UI', 'Arial', sans-serif;
+	    min-height: 100vh;
+	}
+
+	.navbar {
+	    background: #1877c5 !important;
+	    box-shadow: 0 2px 10px #1d355780;
+	}
+	.navbar-brand img {
+	    filter: drop-shadow(0 4px 7px #077eda20);
+	}
+	.navbar .nav-link {
+	    color: #fff !important;
+	    font-weight: 500;
+	    margin-left: 10px;
+	    transition: color .2s;
+	}
+	.navbar .nav-link:hover {
+	    color: #ffd166 !important;
+	}
+
+	.container {
+	    background: #fff;
+	    border-radius: 28px;
+	    box-shadow: 0 8px 40px #a6befa33;
+	    margin-top: 40px;
+	    padding: 36px 32px;
+	    animation: slide-from-top 1s cubic-bezier(.77,0,.18,1);
+	    max-width: 850px;
+	}
+
+	@keyframes slide-from-top {
+	    from { opacity: 0; transform: translateY(-50px);}
+	    to   { opacity: 1; transform: translateY(0);}
+	}
+
+	h3 {
+	    color: #1769aa;
+	    font-weight: 700;
+	    margin-bottom: 32px;
+	    letter-spacing: 1px;
+	    animation: fade-in .6s 0.3s backwards;
+	}
+
+	@keyframes fade-in {
+	    from { opacity: 0;}
+	    to { opacity: 1;}
+	}
+
+	.form-group label, .custom-file label {
+	    font-weight: 600;
+	    color: #134e6f;
+	    margin-bottom: .4em;
+	}
+
+	.form-control, .custom-file-input {
+	    border-radius: 8px;
+	    border: 1px solid #bfe0f6;
+	    transition: box-shadow .28s, border-color .28s;
+	    font-size: 1rem;
+	    background: #f6fcfe;
+	}
+
+	.form-control:focus, .custom-file-input:focus {
+	    border-color: #7dc9fa;
+	    box-shadow: 0 0 8px #7dc9fa40;
+	    background: #e8f5fe;
+	}
+
+	select.form-control {
+	    cursor: pointer;
+	    background: #f6fcfe;
+	}
+
+	textarea.form-control {
+	    resize: vertical;
+	    min-height: 90px;
+	}
+
+	.custom-file-input {
+	    cursor: pointer;
+	}
+	.custom-file-label {
+	    background: #e4f1fa;
+	    border-radius: 8px;
+	    border: 1px solid #c2eaf6;
+	    font-size: 1rem;
+	    transition: background .2s, border-color .2s;
+	}
+	.custom-file-input:focus ~ .custom-file-label {
+	    background: #d0eefd;
+	    border-color: #7dc9fa;
+	}
+
+	#imgPreview {
+	    border-radius: 10px;
+	    box-shadow: 0 4px 12px #0c80c180;
+	    opacity: 0;
+	    transform: scale(0.8) translateY(12px);
+	    transition: opacity 0.4s, transform 0.4s;
+	}
+	#imgPreview[src*="/productImages/"], #imgPreview[src^="data:image"] {
+	    opacity: 1 !important;
+	    transform: scale(1) translateY(0);
+	}
+
+	.btn-primary {
+	    background: linear-gradient(90deg, #1976d2 70%, #42c2ff);
+	    border: none;
+	    border-radius: 10px;
+	    font-weight: 600;
+	    letter-spacing: 1px;
+	    margin-top: 16px;
+	    padding: 10px 36px;
+	    font-size: 1.09rem;
+	    box-shadow: 0 2px 21px #04549923;
+	    transition: background .24s, transform .2s;
+	    outline: none !important;
+	}
+
+	.btn-primary:hover, .btn-primary:focus {
+	    background: linear-gradient(90deg, #42c2ff 70%, #1976d2);
+	    transform: scale(1.08);
+	    color: #fff;
+	}
+
+	@media (max-width: 991px) {
+	    .container {
+	        padding: 18px 4vw;
+	    }
+	    .col-sm-5 {
+	        margin-bottom: 18px;
+	    }
+	}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img th:src="@{/images/logo.png}" src="../static/images/logo.png" width="auto" height="40"
+                 class="d-inline-block align-top" alt=""/>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto"></ul>
+            <ul class="navbar-nav">
+                <li class="nav-item active">
+                    <a class="nav-link" th:href="@{/admin}" href="#">admin-home</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" th:href="@{/logout}" href="#">logout</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <h3>Add a new Product</h3>
+    <form th:action="@{/admin/products/add}" method="post" th:object="${productDTO}" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-sm-5">
+
+                <input type="hidden" name="id" th:field="*{id}">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" required th:field="*{name}" name="name" id="name"
+                           placeholder="Enter name">
+
+                </div>
+                <div class="form-group">
+                    <label for="category">Select Category</label>
+                    <select class="form-control" th:field="*{categoryId}" id="category" name="category">
+                        <option th:each="category :${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}"
+                        >
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="number" class="form-control" required th:field="*{price}" name="price" id="price"
+                           placeholder="Price">
+                </div>
+                <div class="form-group">
+                    <label for="weight">Weight in grams</label>
+                    <input type="number" class="form-control" required th:field="*{weight}" name="weight" id="weight"
+                           placeholder="Weight">
+                </div>
+                <div class="form-group">
+                    <label for="description">Product Description</label>
+                    <textarea class="form-control" rows="5" th:field="*{description}" name="description" id="description"></textarea>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <p>Product Image</p>
+                <div class="custom-file">
+                    <input type="file"  class="custom-file-input" name="productImage" accept="image/jpeg, image/png"  id="productImage"/>
+                    <label class="custom-file-label" for="productImage">Choose file</label>
+                </div>
+                <div class="form-group">
+                    <img src="#" id="imgPreview" height="100px" width="100px" th:src="@{${'/productImages/' + productDTO.imageName}}" style="margin-top: 20px" alt=" ">
+                </div>
+                <input type="hidden" name="imgName" th:value="${productDTO.imageName}">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+        crossorigin="anonymous"></script>
+<script>
+    function readURL(input){
+        if(input.files && input.files[0]){
+            var reader = new FileReader();
+            reader.onload = function(e){
+                $('#imgPreview').attr('src', e.target.result).width(100).height(100);
+            }
+            reader.readAsDataURL(input.files[0])
+        }
+    }
+    $('#productImage').change(function(){
+        readURL(this);
+    });
+    $(".custom-file-input").on("change", function() {
+        var fileName = $(this).val().split("\\").pop();
+        $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Health Calculator</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+body{
+background:#eef6ff;
+font-family:'Poppins',sans-serif;
+}
+
+.card{
+border:none;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+margin-bottom:30px;
+}
+
+.card-body{
+padding:30px;
+}
+
+h2{
+font-weight:700;
+color:#0d6efd;
+}
+
+.result{
+font-size:22px;
+font-weight:700;
+color:green;
+margin-top:20px;
+}
+
+
+.result{
+
+margin-top:20px;
+
+animation:fade .5s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+#chatButton{
+
+position:fixed;
+bottom:25px;
+right:25px;
+
+width:65px;
+height:65px;
+
+background:#0d6efd;
+
+color:white;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+cursor:pointer;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+z-index:999;
+
+}
+
+#chatBox{
+
+display:none;
+
+position:fixed;
+
+bottom:100px;
+
+right:25px;
+
+width:330px;
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+
+z-index:999;
+
+}
+
+.chat-header{
+
+background:#0d6efd;
+
+color:white;
+
+padding:15px;
+
+font-weight:bold;
+
+}
+
+#chatBody{
+
+height:280px;
+
+overflow:auto;
+
+padding:15px;
+
+background:#f8f9fa;
+
+}
+
+.bot-msg{
+
+background:#e9f2ff;
+
+padding:10px;
+
+border-radius:10px;
+
+margin-bottom:10px;
+
+}
+
+.user-msg{
+
+background:#28a745;
+
+color:white;
+
+padding:10px;
+
+border-radius:10px;
+
+margin-bottom:10px;
+
+text-align:right;
+
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+<h2 class="text-center mb-5">
+
+❤️ Health Calculator
+
+</h2>
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>BMI Calculator</h4>
+
+<input type="number" id="weight"
+class="form-control mb-3"
+placeholder="Weight (kg)">
+
+<input type="number" id="height"
+class="form-control mb-3"
+placeholder="Height (cm)">
+
+<button class="btn btn-primary btn-block"
+onclick="calculateBMI()">
+
+Calculate
+
+</button>
+
+<div id="bmiResult" class="result"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Water Calculator -->
+
+<div class="col-lg-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>💧 Water Intake</h4>
+
+<input type="number"
+id="waterWeight"
+class="form-control mb-3"
+placeholder="Weight (kg)">
+
+<button
+class="btn btn-info btn-block"
+onclick="calculateWater()">
+
+Calculate
+
+</button>
+
+<div id="waterResult"
+class="result">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Calorie Calculator -->
+
+<div class="col-lg-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>🔥 Calorie Calculator</h4>
+
+<input type="number"
+id="age"
+class="form-control mb-3"
+placeholder="Age">
+
+<input type="number"
+id="calWeight"
+class="form-control mb-3"
+placeholder="Weight (kg)">
+
+<input type="number"
+id="calHeight"
+class="form-control mb-3"
+placeholder="Height (cm)">
+
+<select id="gender"
+class="form-control mb-3">
+
+<option value="male">Male</option>
+
+<option value="female">Female</option>
+
+</select>
+
+<button
+class="btn btn-danger btn-block"
+onclick="calculateCalories()">
+
+Calculate
+
+</button>
+
+<div id="calorieResult"
+class="result">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-5">
+
+<div class="col-lg-12">
+
+<div class="card">
+
+<div class="card-body">
+
+<h3 class="text-center mb-4">
+
+🤖 AI Symptom Checker
+
+</h3>
+
+<div class="form-group">
+
+<label>Select Your Symptom</label>
+
+<select class="form-control" id="symptom">
+
+<option value="">Choose Symptom</option>
+
+<option>Fever</option>
+
+<option>Headache</option>
+
+<option>Cough</option>
+
+<option>Cold</option>
+
+<option>Body Pain</option>
+
+<option>Stomach Pain</option>
+
+<option>Acidity</option>
+
+<option>Vomiting</option>
+
+<option>Diarrhea</option>
+
+</select>
+
+</div>
+
+<button class="btn btn-success btn-block"
+onclick="checkMedicine()">
+
+<i class="fas fa-stethoscope"></i>
+
+Check Suggestion
+
+</button>
+
+<div id="symptomResult" class="mt-4"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+// ================= BMI =================
+
+function calculateBMI(){
+
+let weight=parseFloat(document.getElementById("weight").value);
+let height=parseFloat(document.getElementById("height").value)/100;
+
+if(!weight || !height){
+
+document.getElementById("bmiResult").innerHTML="Please enter valid values.";
+return;
+
+}
+
+let bmi=weight/(height*height);
+
+let message="";
+let color="";
+
+if(bmi<18.5){
+
+message="⚠️ Underweight<br>Increase protein, milk, eggs and healthy food.";
+color="#ff9800";
+
+}
+else if(bmi<25){
+
+message="✅ Normal Weight<br>Great! Maintain your healthy lifestyle.";
+color="#28a745";
+
+}
+else if(bmi<30){
+
+message="⚠️ Overweight<br>Exercise regularly and avoid junk food.";
+color="#ff5722";
+
+}
+else{
+
+message="❌ Obese<br>Consult a doctor and follow a healthy diet.";
+color="#dc3545";
+
+}
+
+document.getElementById("bmiResult").innerHTML=
+
+`
+<div style="padding:15px;
+background:${color};
+color:white;
+border-radius:12px;">
+
+<h4>BMI : ${bmi.toFixed(1)}</h4>
+
+<p>${message}</p>
+
+</div>
+`;
+
+}
+// ================= CALORIES =================
+
+function calculateCalories(){
+
+let age=parseFloat(document.getElementById("age").value);
+
+let weight=parseFloat(document.getElementById("calWeight").value);
+
+let height=parseFloat(document.getElementById("calHeight").value);
+
+let gender=document.getElementById("gender").value;
+
+if(!age || !weight || !height){
+
+document.getElementById("calorieResult").innerHTML="Please fill all fields.";
+return;
+
+}
+
+let calories;
+
+if(gender=="male"){
+
+calories=10*weight+6.25*height-5*age+5;
+
+}
+
+else{
+
+calories=10*weight+6.25*height-5*age-161;
+
+}
+
+document.getElementById("calorieResult").innerHTML=
+
+"Daily Calories : <b>"+Math.round(calories)+" kcal</b>";
+
+}
+
+function checkMedicine(){
+
+let symptom=document.getElementById("symptom").value;
+
+let keyword="";
+
+switch(symptom){
+
+case "Fever":
+keyword="Paracetamol";
+break;
+
+case "Headache":
+keyword="Dolo";
+break;
+
+case "Cold":
+keyword="Cetirizine";
+break;
+
+case "Cough":
+keyword="Benadryl";
+break;
+
+case "Body Pain":
+keyword="Combiflam";
+break;
+
+case "Stomach Pain":
+keyword="Digene";
+break;
+
+case "Acidity":
+keyword="Pantoprazole";
+break;
+
+default:
+keyword="";
+
+}
+
+fetch("/aiMedicine?keyword="+keyword)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let html="";
+
+if(data.length==0){
+
+html="<div class='alert alert-danger'>No Medicine Found</div>";
+
+}
+
+else{
+
+let p=data[0];
+
+html=`
+
+<div class="card shadow-lg mt-4">
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-4 text-center">
+
+<img src="/productImages/${p.imageName}"
+
+style="height:170px">
+
+</div>
+
+<div class="col-md-8">
+
+<h3>${p.name}</h3>
+
+<h4 class="text-success">
+
+₹ ${p.price}
+
+</h4>
+
+<p>${p.description}</p>
+
+<a href="/shop/viewproduct/${p.id}"
+
+class="btn btn-primary">
+
+View Product
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+document.getElementById("symptomResult").innerHTML=html;
+
+});
+
+}
+
+
+function toggleChat(){
+
+let box=document.getElementById("chatBox");
+
+if(box.style.display=="block")
+
+box.style.display="none";
+
+else
+
+box.style.display="block";
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("userMessage");
+
+let msg=input.value.toLowerCase();
+
+if(msg=="") return;
+
+let body=document.getElementById("chatBody");
+
+body.innerHTML+=
+"<div class='user-msg'>"+input.value+"</div>";
+
+let reply="Please consult a doctor.";
+
+if(msg.includes("fever"))
+reply="🤒 Drink plenty of water and Paracetamol may help. Consult a doctor.";
+
+else if(msg.includes("cold"))
+reply="🤧 Take rest, drink warm water and Cetirizine may help.";
+
+else if(msg.includes("cough"))
+reply="😷 Benadryl syrup may help for cough. Stay hydrated.";
+
+else if(msg.includes("headache"))
+reply="🤕 Take rest and Dolo 650 may help if suitable for you.";
+
+else if(msg.includes("stomach"))
+reply="🤢 Eat light food and consider consulting a doctor if pain continues.";
+
+body.innerHTML+=
+"<div class='bot-msg'>"+reply+"</div>";
+
+body.scrollTop=body.scrollHeight;
+
+input.value="";
+
+}
+
+</script>
+
+
+<!-- AI Chat Button -->
+<div id="chatButton" onclick="toggleChat()">
+    💬
+</div>
+
+<div id="chatBox">
+
+    <div class="chat-header">
+        🤖 AI Health Assistant
+    </div>
+
+    <div id="chatBody">
+
+        <div class="bot-msg">
+            Hello 👋<br>
+            Ask me about common health problems.
+        </div>
+
+    </div>
+
+    <div class="p-2">
+
+        <input type="text"
+               id="userMessage"
+               class="form-control"
+               placeholder="Type here...">
+
+        <button class="btn btn-primary btn-block mt-2"
+                onclick="sendMessage()">
+
+            Send
+
+        </button>
+
+    </div>
+
+</div>
+</body>
+</html>

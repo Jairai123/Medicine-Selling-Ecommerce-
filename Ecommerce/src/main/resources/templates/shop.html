@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Shop</title>
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#eef4ff;
+            animation:fadeIn 1s ease;
+        }
+
+        /* NAVBAR */
+
+		/* Navbar */
+
+		.navbar{
+		    background:linear-gradient(90deg,#0d6efd,#00c6ff)!important;
+		    box-shadow:0 8px 20px rgba(0,0,0,.15);
+		    padding:12px 25px;
+		}
+
+		.navbar-brand{
+		    margin-right:auto;
+		}
+
+		.navbar-brand img{
+		    transition:.4s;
+		}
+
+		.navbar-brand img:hover{
+		    transform:scale(1.1) rotate(8deg);
+		}
+
+		.navbar-nav .nav-item{
+		    margin-left:18px;
+		}
+
+		.nav-link{
+		    color:#fff!important;
+		    font-weight:500;
+		    font-size:17px;
+		    transition:.3s;
+		}
+
+		.nav-link:hover{
+		    color:#ffe600!important;
+		    transform:translateY(-2px);
+		}
+
+		.navbar-toggler{
+		    border:none;
+		}
+
+		.navbar-toggler:focus{
+		    outline:none;
+		    box-shadow:none;
+		}
+        .navbar{
+            background:linear-gradient(90deg,#0d6efd,#00c6ff)!important;
+            box-shadow:0 8px 20px rgba(0,0,0,.15);
+        }
+
+        .navbar-brand img{
+            transition:.4s;
+        }
+
+        .navbar-brand img:hover{
+            transform:scale(1.1) rotate(8deg);
+        }
+
+        .nav-link{
+            color:white!important;
+            font-weight:500;
+            transition:.3s;
+        }
+
+        .nav-link:hover{
+            color:#ffe600!important;
+            transform:translateY(-2px);
+        }
+
+        /* CATEGORY */
+
+        .category-title{
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .list-group-item{
+            border:none;
+            margin-bottom:12px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+            transition:.4s;
+            font-weight:500;
+        }
+
+        .list-group-item:hover{
+            background:#0d6efd;
+            color:white;
+            transform:translateX(10px);
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card{
+
+            border:none;
+            border-radius:18px;
+            overflow:hidden;
+            margin-bottom:25px;
+            box-shadow:0 10px 30px rgba(0,0,0,.12);
+            transition:.4s;
+            background:white;
+            animation:slideUp .7s ease;
+
+        }
+
+        .product-card:hover{
+
+            transform:translateY(-10px);
+            box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+        }
+
+        /* IMAGE */
+
+        .product-image{
+
+            width:180px;
+            height:180px;
+            object-fit:contain;
+            transition:.5s;
+
+        }
+
+        .product-card:hover .product-image{
+
+            transform:scale(1.12) rotate(5deg);
+
+        }
+
+        .price{
+
+            color:#16a34a;
+            font-size:30px;
+            font-weight:bold;
+
+        }
+
+        /* BUTTON */
+
+        .btn-primary{
+
+            border:none;
+            border-radius:30px;
+            padding:10px 30px;
+            background:linear-gradient(45deg,#0d6efd,#00c6ff);
+            transition:.4s;
+
+        }
+
+        .btn-primary:hover{
+
+            transform:scale(1.08);
+            box-shadow:0 10px 25px rgba(13,110,253,.35);
+
+        }
+
+        /* Animations */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+            }
+
+            to{
+                opacity:1;
+            }
+
+        }
+
+        @keyframes slideUp{
+
+            from{
+
+                opacity:0;
+                transform:translateY(50px);
+
+            }
+
+            to{
+
+                opacity:1;
+                transform:translateY(0);
+
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .product-image{
+
+                width:140px;
+                height:140px;
+
+            }
+
+            .card-body{
+
+                text-align:center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container-fluid px-3">
+
+        <!-- LOGO -->
+
+        <a class="navbar-brand mr-auto" th:href="@{/}">
+            <img th:src="@{/images/logo.png}"
+                 src="../static/images/logo.png"
+                 height="50"
+                 alt="Logo">
+        </a>
+
+        <!-- TOGGLER -->
+
+        <button class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- MENU -->
+
+        <div class="collapse navbar-collapse justify-content-end"
+             id="navbarNav">
+
+            <ul class="navbar-nav align-items-center">
+
+                <li class="nav-item mx-2">
+					<a class="nav-link" th:href="@{/home}">
+					    <i class="fas fa-home"></i>
+					    Home
+					</a>
+                </li>
+
+                <li class="nav-item active mx-2">
+                    <a class="nav-link" th:href="@{/shop}">
+                        <i class="fas fa-store mr-1"></i>
+                        Shop
+                    </a>
+                </li>
+
+                <li class="nav-item mx-2"
+                    sec:authorize="isAnonymous()">
+
+                    <a class="nav-link"
+                       th:href="@{/login}">
+                        <i class="fas fa-sign-in-alt mr-1"></i>
+                        Login
+                    </a>
+
+                </li>
+
+				<li class="nav-item" sec:authorize="isAuthenticated()">
+
+				    <form th:action="@{/logout}" method="post" style="display:inline;">
+
+				        
+
+				        <button type="submit"
+				                class="nav-link btn btn-link"
+				                style="background:none;border:none;color:white;font-weight:500;padding:8px 15px;">
+
+				            <i class="fas fa-sign-out-alt"></i>
+				            Logout
+
+				        </button>
+
+				    </form>
+
+				</li>
+
+                <li class="nav-item mx-2">
+
+                    <a class="nav-link"
+                       th:href="@{/cart}">
+
+                        <i class="fas fa-shopping-cart mr-1"></i>
+
+                        Cart
+
+                        (<span th:text="${cartCount}">0</span>)
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- CONTENT -->
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- CATEGORY -->
+
+        <div class="col-md-3">
+
+            <h3 class="category-title">
+                Categories
+            </h3>
+
+            <div class="list-group">
+
+                <a th:href="@{/shop}"
+                   class="list-group-item list-group-item-action">
+
+                    All Products
+
+                </a>
+
+                <a class="list-group-item list-group-item-action"
+                   th:each="category:${categories}"
+                   th:text="${category.name}"
+                   th:href="@{/shop/category/{id}(id=${category.id})}">
+                </a>
+
+            </div>
+
+        </div>
+
+		<!-- PRODUCTS -->
+		<div class="col-md-9">
+
+		    <div class="card product-card"
+		         th:each="product : ${products}">
+
+		        <div class="row no-gutters">
+
+		            <div class="col-md-4 d-flex justify-content-center align-items-center p-3">
+
+		                <img class="product-image"
+		                     th:src="@{/productImages/{image}(image=${product.imageName})}"
+		                     th:alt="${product.name}">
+
+		            </div>
+
+		            <div class="col-md-8">
+
+		                <div class="card-body">
+
+		                    <h3 th:text="${product.name}"></h3>
+
+		                    <h2 class="price">
+		                        ₹ <span th:text="${product.price}"></span>
+		                    </h2>
+
+		                    <p class="text-muted"
+		                       th:text="${product.description}">
+		                    </p>
+
+		                    <a class="btn btn-primary"
+		                       th:href="@{/shop/viewproduct/{id}(id=${product.id})}">
+
+		                        <i class="fas fa-eye"></i>
+		                        View Product
+
+		                    </a>
+
+		                </div>
+
+		            </div>
+
+		        </div>
+
+		    </div>
+
+		</div>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

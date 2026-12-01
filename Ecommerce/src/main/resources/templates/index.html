@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
+    <title>Document</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+
+	*{
+	    margin:0;
+	    padding:0;
+	    box-sizing:border-box;
+	    font-family:'Poppins',sans-serif;
+	}
+
+	body{
+	    background:#f5f9ff;
+	}
+	
+	
+	
+	
+	/*================ NAVBAR =================*/
+
+	.custom-navbar{
+
+	    background:linear-gradient(90deg,#0d6efd,#00c6ff);
+
+	    padding:12px 35px;
+
+	    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+	}
+
+	.navbar-brand img{
+
+	    transition:.4s;
+
+	}
+
+	.navbar-brand img:hover{
+
+	    transform:scale(1.08);
+
+	}
+
+	.search-box{
+
+	    width:420px;
+
+	}
+
+	.search-input{
+
+	    border:none;
+
+	    height:46px;
+
+	    border-radius:30px 0 0 30px;
+
+	}
+
+	.input-group .btn{
+
+	    border-radius:0 30px 30px 0;
+
+	    width:55px;
+
+	}
+
+	.navbar-nav .nav-item{
+
+	    margin-left:18px;
+
+	}
+
+	.nav-link{
+
+	    color:white!important;
+
+	    font-size:18px;
+
+	    font-weight:600;
+
+	}
+
+	.nav-link:hover{
+
+	    color:#ffe600!important;
+
+	}
+	
+	/* HERO */
+
+	.hero{
+
+	    min-height:85vh;
+	    display:flex;
+	    align-items:center;
+	    background:linear-gradient(135deg,#eaf4ff,#ffffff);
+
+	}
+
+	.hero h1{
+
+	    font-size:55px;
+	    font-weight:700;
+	    color:#0d3b66;
+
+	}
+
+	.hero span{
+
+	    color:#0d6efd;
+
+	}
+
+	.hero p{
+
+	    margin-top:20px;
+	    color:#666;
+	    font-size:20px;
+
+	}
+
+	.shop-btn{
+
+	    margin-top:30px;
+	    border-radius:40px;
+	    padding:15px 35px;
+	    font-size:18px;
+	    transition:.4s;
+
+	}
+
+	.shop-btn:hover{
+
+	    transform:translateY(-5px);
+
+	}
+
+	.hero img{
+
+	    width:100%;
+	    animation:float 4s ease-in-out infinite;
+
+	}
+
+	@keyframes float{
+
+	0%{transform:translateY(0);}
+	50%{transform:translateY(-18px);}
+	100%{transform:translateY(0);}
+
+	}
+	
+	.category-card{
+
+	    background:white;
+	    border-radius:15px;
+	    padding:20px 15px;
+	    transition:.3s;
+	    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+	    height:180px;
+	    display:flex;
+	    flex-direction:column;
+	    justify-content:center;
+	    align-items:center;
+
+	}
+
+	.category-card:hover{
+
+	    transform:translateY(-8px);
+	    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+	}
+
+	.category-icon{
+
+	    font-size:42px;
+	    margin-bottom:12px;
+
+	}
+
+	.category-card h5{
+
+	    font-size:18px;
+	    font-weight:600;
+	    margin:0;
+
+	}
+	
+	
+	
+	.medicine-card{
+
+	border:none;
+
+	border-radius:20px;
+
+	overflow:hidden;
+
+	transition:.4s;
+
+	box-shadow:0 10px 30px rgba(0,0,0,.10);
+
+	}
+
+	.medicine-card:hover{
+
+	transform:translateY(-12px);
+
+	box-shadow:0 25px 50px rgba(0,0,0,.15);
+
+	}
+
+	.medicine-card img{
+
+	transition:.4s;
+
+	}
+
+	.medicine-card:hover img{
+
+	transform:scale(1.08);
+
+	}
+
+	.price{
+
+	font-size:28px;
+
+	font-weight:bold;
+
+	color:#16a34a;
+
+	}
+	
+	
+	.card-img-top{
+
+	    object-fit:contain;
+
+	    background:white;
+
+	}
+	
+	
+	
+	.feature-box{
+
+	    background:white;
+
+	    border-radius:20px;
+
+	    padding:35px 25px;
+
+	    transition:.4s;
+
+	    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+	    height:100%;
+
+	}
+
+	.feature-box:hover{
+
+	    transform:translateY(-10px);
+
+	    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+	}
+
+	.feature-icon{
+
+	    font-size:55px;
+
+	    color:#0d6efd;
+
+	    margin-bottom:20px;
+
+	}
+	
+	
+	
+	
+	.offer-banner{
+
+	    background:linear-gradient(135deg,#0d6efd,#00c6ff);
+
+	    color:white;
+
+	    padding:45px;
+
+	    border-radius:25px;
+
+	    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	.testimonial{
+
+	    background:white;
+
+	    padding:30px;
+
+	    border-radius:20px;
+
+	    text-align:center;
+
+	    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+	    transition:.4s;
+
+	}
+
+	.testimonial:hover{
+
+	    transform:translateY(-10px);
+
+	}
+	
+	
+	
+	/* Search Box */
+
+	
+
+	.input-group .btn{
+
+	    border-radius:0 30px 30px 0;
+
+	}
+
+	.search-input:focus{
+
+	    box-shadow:none;
+
+	}
+
+	@media(max-width:992px){
+
+	    .search-input{
+
+	        width:220px;
+
+	    }
+
+	}
+	
+	@media(max-width:991px){
+
+	.custom-navbar{
+
+	padding:10px 15px;
+
+	}
+
+	.search-box{
+
+	width:100%;
+
+	margin:20px 0;
+
+	}
+
+	.navbar-nav{
+
+	margin-top:15px;
+
+	}
+
+	.navbar-nav .nav-item{
+
+	margin-left:0;
+
+	margin-bottom:10px;
+
+	}
+
+	.nav-link{
+
+	font-size:18px;
+
+	}
+
+	.hero{
+
+	padding:40px 0;
+
+	text-align:center;
+
+	}
+
+	.hero h1{
+
+	font-size:42px;
+
+	}
+
+	.hero p{
+
+	font-size:18px;
+
+	}
+
+	.hero img{
+
+	    width:80%;
+	    max-width:420px;
+	    height:auto;
+
+	    animation:float 4s ease-in-out infinite;
+
+	}
+
+	}
+	
+	.medicine-card:hover{
+
+	    transform:translateY(-10px);
+
+	    box-shadow:0 20px 40px rgba(0,0,0,.18);
+
+	}
+
+	.medicine-card img{
+
+	    transition:.4s;
+
+	}
+
+	.medicine-card:hover img{
+
+	    transform:scale(1.08);
+
+	}
+
+	
+	
+	
+	.search-result{
+
+	    display:none;
+	    position:absolute;
+	    width:100%;
+	    background:#fff;
+	    top:100%;
+	    left:0;
+
+	    border-radius:8px;
+	    box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+	    max-height:350px;
+	    overflow-y:auto;
+
+	    z-index:9999;
+
+	}
+
+	.search-item{
+
+	    display:flex;
+	    align-items:center;
+
+	    padding:10px;
+
+	    text-decoration:none;
+
+	    color:#222;
+
+	    border-bottom:1px solid #eee;
+
+	    transition:.3s;
+
+	}
+
+	.search-item:hover{
+
+	    background:#f5f5f5;
+
+	    text-decoration:none;
+
+	}
+
+	.search-item img{
+
+	    width:55px;
+	    height:55px;
+	    object-fit:contain;
+
+	    margin-right:12px;
+
+	}
+
+	.search-item h6{
+
+	    margin:0;
+
+	}
+
+	.search-item p{
+
+	    margin:0;
+
+	    color:green;
+
+	    font-weight:bold;
+
+	}
+
+	
+	
+	
+	
+	/* ================= FOOTER ================= */
+
+	.footer-link{
+	color:#ddd;
+	display:block;
+	padding:8px 0;
+	text-decoration:none;
+	transition:.3s;
+	}
+
+	.footer-link:hover{
+	color:#00d4ff;
+	padding-left:10px;
+	text-decoration:none;
+	}
+
+	.social{
+	width:45px;
+	height:45px;
+	display:inline-flex;
+	justify-content:center;
+	align-items:center;
+	background:#ffffff15;
+	color:white;
+	border-radius:50%;
+	margin-right:10px;
+	transition:.4s;
+	font-size:18px;
+	text-decoration:none;
+	}
+
+	.social:hover{
+	background:#00c6ff;
+	transform:translateY(-6px);
+	color:white;
+	}
+
+	.whatsapp-btn{
+	position:fixed;
+	bottom:25px;
+	right:25px;
+	width:60px;
+	height:60px;
+	background:#25D366;
+	color:white;
+	font-size:32px;
+	border-radius:50%;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	box-shadow:0 10px 25px rgba(0,0,0,.3);
+	z-index:999;
+	text-decoration:none;
+	transition:.4s;
+	}
+
+	.whatsapp-btn:hover{
+	transform:scale(1.1);
+	color:white;
+	text-decoration:none;
+	}
+
+	#topBtn{
+	position:fixed;
+	bottom:100px;
+	right:28px;
+	width:50px;
+	height:50px;
+	border:none;
+	border-radius:50%;
+	background:#0d6efd;
+	color:white;
+	display:none;
+	cursor:pointer;
+	font-size:20px;
+	box-shadow:0 10px 25px rgba(0,0,0,.3);
+	transition:.4s;
+	}
+
+	#topBtn:hover{
+	background:#003d99;
+	transform:translateY(-5px);
+	}
+	
+	
+	
+	.tip-card{
+
+	background:white;
+
+	padding:35px;
+
+	border-radius:20px;
+
+	text-align:center;
+
+	box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+	transition:.4s;
+
+	height:100%;
+
+	}
+
+	.tip-card:hover{
+
+	transform:translateY(-10px);
+
+	box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+	}
+
+	.tip-card i{
+
+	font-size:55px;
+
+	color:#0d6efd;
+
+	margin-bottom:20px;
+
+	}
+
+	.counter{
+	    font-size:48px;
+	    font-weight:700;
+	    line-height:1.2;
+	    margin-bottom:15px;
+	    white-space:nowrap;
+	}
+
+	@media(max-width:768px){
+	    .counter{
+	        font-size:36px;
+	    }
+	}
+	.newsletter{
+
+	background:#f8fbff;
+
+	padding:50px;
+
+	border-radius:20px;
+
+	box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+	}
+	
+	
+	
+	.medicine-day{
+
+	border-radius:25px;
+
+	background:white;
+
+	box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+	}
+
+	.medicine-day img{
+
+	transition:.5s;
+
+	}
+
+	.medicine-day:hover img{
+
+	transform:scale(1.08);
+
+	}
+	
+	
+	.medicine-day-card{
+
+	    border-radius:20px;
+	    overflow:hidden;
+	    padding:25px;
+
+	}
+
+	.medicine-day-card img{
+
+	    width:180px;
+	    height:180px;
+	    object-fit:contain;
+
+	}
+
+	.medicine-day-card h2{
+
+	    font-size:34px;
+	    font-weight:700;
+
+	}
+
+	.medicine-day-card h3{
+
+	    font-size:30px;
+	    color:#16a34a;
+	    font-weight:700;
+
+	}
+	
+	
+	#chatIcon{
+	position:fixed;
+	bottom:25px;
+	left:25px;
+	width:60px;
+	height:60px;
+	background:#0d6efd;
+	color:white;
+	border-radius:50%;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	font-size:30px;
+	cursor:pointer;
+	z-index:9999;
+	box-shadow:0 10px 25px rgba(0,0,0,.25);
+	}
+
+	#chatBox{
+	display:none;
+	position:fixed;
+	left:25px;
+	bottom:95px;
+	width:340px;
+	height:450px;
+	background:white;
+	border-radius:15px;
+	box-shadow:0 15px 35px rgba(0,0,0,.25);
+	overflow:hidden;
+	z-index:9999;
+	}
+
+	#chatHeader{
+	background:#0d6efd;
+	color:white;
+	padding:15px;
+	font-weight:bold;
+	}
+
+	#chatMessages{
+	height:330px;
+	overflow-y:auto;
+	padding:15px;
+	}
+
+	</style>
+</head>
+
+	<body>
+
+		<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+		    <div class="container-fluid">
+
+		        <!-- Logo -->
+
+		        <a class="navbar-brand" th:href="@{/}">
+		            <img th:src="@{/images/logo.png}" height="55">
+		        </a>
+
+		        <!-- Toggle -->
+
+		        <button class="navbar-toggler"
+		                type="button"
+		                data-toggle="collapse"
+		                data-target="#navbarNav">
+
+		            <span class="navbar-toggler-icon"></span>
+
+		        </button>
+
+		        <!-- Menu -->
+
+		        <div class="collapse navbar-collapse" id="navbarNav">
+
+		            <!-- Desktop Search -->
+
+					<form class="form-inline mx-auto search-box"
+					      th:action="@{/search}"
+					      method="get">
+
+					    <div class="position-relative" style="width:400px;">
+
+					        <div class="input-group">
+
+					            <input
+					                class="form-control search-input"
+					                type="search"
+					                id="searchInput"
+					                name="keyword"
+					                placeholder="Search medicines..."
+					                autocomplete="off"
+					                required>
+
+					            <div class="input-group-append">
+
+					                <button class="btn btn-warning" type="submit">
+					                    <i class="fas fa-search"></i>
+					                </button>
+
+					            </div>
+
+					        </div>
+
+					        <div id="searchResult" class="search-result"></div>
+
+					    </div>
+
+					</form>
+
+		            <ul class="navbar-nav ml-auto">
+
+		                <li class="nav-item">
+
+							<a class="nav-link" th:href="@{/home}">
+							    <i class="fas fa-home"></i>
+							    Home
+							</a>
+
+		                </li>
+
+		                <li class="nav-item">
+
+		                    <a class="nav-link" th:href="@{/shop}">
+
+		                        <i class="fas fa-store"></i>
+
+		                        Shop
+
+		                    </a>
+
+		                </li>
+
+		                <li class="nav-item">
+
+		                    <a class="nav-link" th:href="@{/cart}">
+
+		                        <i class="fas fa-shopping-cart"></i>
+
+		                        Cart
+
+		                        <span class="badge badge-warning"
+		                              th:text="${cartCount}">
+
+		                            0
+
+		                        </span>
+
+		                    </a>
+
+		                </li>
+
+		                <li class="nav-item"
+		                    sec:authorize="isAnonymous()">
+
+		                    <a class="nav-link"
+		                       th:href="@{/login}">
+
+		                        <i class="fas fa-sign-in-alt"></i>
+
+		                        Login
+
+		                    </a>
+
+		                </li>
+
+						<li class="nav-item" sec:authorize="isAuthenticated()">
+						    <form th:action="@{/logout}" method="post" class="d-inline">
+						        <button type="submit"
+						                class="nav-link btn btn-link text-white"
+						                style="border:none;background:none;text-decoration:none;">
+						            <i class="fas fa-sign-out-alt"></i> Logout
+						        </button>
+						    </form>
+						</li>
+
+		            </ul>
+
+		        </div>
+
+		    </div>
+
+		</nav>
+	
+	
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1>
+
+Your Trusted
+
+<span>Medical Store</span>
+
+</h1>
+
+<p>
+
+Buy Genuine Medicines Online
+
+Fast Delivery
+
+Affordable Prices
+
+100% Trusted Pharmacy
+
+</p>
+
+<a th:href="@{/shop}" class="btn btn-primary shop-btn">
+
+Shop Now
+
+</a>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img th:src="@{/images/hero.png}" alt="Medicine">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="card medicine-day-card shadow-lg border-0">
+
+<div class="row align-items-center">
+
+<div class="col-md-4 text-center">
+
+<img th:src="@{/productImages/{img}(img=${medicineOfDay.imageName})}">
+
+</div>
+
+<div class="col-md-8">
+
+<h6 class="text-primary">
+⭐ Medicine of the Day
+</h6>
+
+<h2 th:text="${medicineOfDay.name}"></h2>
+
+<p th:text="${medicineOfDay.description}"></p>
+
+<h3 class="text-success">
+
+₹ <span th:text="${medicineOfDay.price}"></span>
+
+</h3>
+
+<a th:href="@{/shop/viewproduct/{id}(id=${medicineOfDay.id})}"
+   class="btn btn-primary">
+
+View Product
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="font-weight-bold">
+                Shop By Category
+            </h2>
+
+            <p class="text-muted">
+                Find medicines quickly by category
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4"
+                 th:each="category : ${categories}">
+
+                <a th:href="@{/shop/category/{id}(id=${category.id})}"
+                   style="text-decoration:none;">
+
+                    <div class="category-card text-center">
+
+                        <div class="category-icon">
+
+                            💊
+
+                        </div>
+
+                        <h5 th:text="${category.name}"></h5>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="font-weight-bold">
+                Featured Medicines
+            </h2>
+
+            <p class="text-muted">
+                Best Selling Healthcare Products
+            </p>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6 mb-4"
+                 th:each="product : ${products}">
+
+                <div class="card medicine-card h-100">
+
+                    <img th:src="@{'/productImages/' + ${product.imageName}}"
+                         class="card-img-top p-4"
+                         height="220"
+                         style="object-fit:contain;">
+
+                    <div class="card-body text-center">
+
+                        <h5 th:text="${product.name}"></h5>
+
+                        <p class="text-muted"
+                           th:text="${product.category.name}">
+                        </p>
+
+                        <h4 class="price">
+
+                            ₹ <span th:text="${product.price}"></span>
+
+                        </h4>
+
+                        <a th:href="@{/shop/viewproduct/{id}(id=${product.id})}"
+                           class="btn btn-primary btn-block mt-3">
+
+                            <i class="fas fa-eye"></i>
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-5" style="background:#f8fbff;">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="font-weight-bold">Why Choose Our Medical Store?</h2>
+            <p class="text-muted">
+                We care about your health with trusted medicines and excellent service.
+            </p>
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fas fa-pills feature-icon"></i>
+
+                    <h4>100% Genuine</h4>
+
+                    <p>All medicines are sourced from verified suppliers.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fas fa-shipping-fast feature-icon"></i>
+
+                    <h4>Fast Delivery</h4>
+
+                    <p>Quick and secure delivery at your doorstep.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fas fa-user-md feature-icon"></i>
+
+                    <h4>Expert Support</h4>
+
+                    <p>Professional healthcare guidance whenever needed.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="feature-box">
+
+                    <i class="fas fa-lock feature-icon"></i>
+
+                    <h4>Secure Payment</h4>
+
+                    <p>Safe, encrypted and trusted payment methods.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="offer-banner">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h2>🎉 Get 20% OFF on Your First Order</h2>
+
+                    <p class="mb-0">
+                        Use Coupon Code <strong>MED20</strong> while placing your first order.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <a th:href="@{/shop}" class="btn btn-light btn-lg">
+
+                        Shop Now
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="py-5 bg-white">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="font-weight-bold">
+
+What Our Customers Say
+
+</h2>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+
+<div class="testimonial">
+
+★★★★★
+
+<p>
+
+Excellent service and very fast delivery.
+
+</p>
+
+<h5>Rahul Sharma</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="testimonial">
+
+★★★★★
+
+<p>
+
+Original medicines at affordable prices.
+
+</p>
+
+<h5>Priya Singh</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="testimonial">
+
+★★★★★
+
+<p>
+
+Highly recommended medical store.
+
+</p>
+
+<h5>Amit Verma</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Bootstrap JavaScript -->
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script>
+<script>
+$(document).ready(function () {
+
+    $("#searchInput").keyup(function () {
+
+        let keyword = $(this).val();
+
+        if (keyword.length < 2) {
+            $("#searchResult").hide();
+            return;
+        }
+
+        $.get("/searchAjax?keyword=" + keyword, function (data) {
+
+            let html = "";
+
+            $.each(data, function (i, product) {
+
+                html += `
+                <a href="/shop/viewproduct/${product.id}" class="search-item">
+
+                    <img src="/productImages/${product.imageName}">
+
+                    <div>
+                        <h6>${product.name}</h6>
+                        <small>${product.category.name}</small>
+                        <p>₹ ${product.price}</p>
+                    </div>
+
+                </a>
+                `;
+            });
+
+            if (html == "") {
+                html = "<div class='p-3'>No Product Found</div>";
+            }
+
+            $("#searchResult").html(html).show();
+
+        });
+
+    });
+
+});
+</script>
+<!-- ================= HEALTH TIPS ================= -->
+
+<section class="py-5" style="background:#f7fbff;">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="font-weight-bold">Health Tips</h2>
+
+<p class="text-muted">Stay healthy with our daily healthcare tips</p>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+
+<div class="tip-card">
+
+<i class="fas fa-tint"></i>
+
+<h4>Drink More Water</h4>
+
+<p>Drink at least 8 glasses of water every day to stay hydrated.</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="tip-card">
+
+<i class="fas fa-apple-alt"></i>
+
+<h4>Eat Healthy</h4>
+
+<p>Eat fruits and vegetables daily for a stronger immune system.</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="tip-card">
+
+<i class="fas fa-heartbeat"></i>
+
+<h4>Exercise Daily</h4>
+
+<p>30 minutes of exercise every day keeps your heart healthy.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="py-5 text-white" style="background:linear-gradient(90deg,#0d6efd,#00c6ff);">
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-md-3 col-6 mb-4 text-center">
+
+<h1 class="counter" data-target="5000">0</h1>
+
+<p>Happy Customers</p>
+
+</div>
+
+<div class="col-md-3 col-6 mb-4 text-center">
+
+<h1 class="counter" data-target="1500">0</h1>
+
+<p>Medicines</p>
+
+</div>
+
+<div class="col-md-3 col-6 mb-4 text-center">
+
+<h1 class="counter" data-target="300">0</h1>
+
+<p>Healthcare Brands</p>
+
+</div>
+
+<div class="col-md-3 col-6 mb-4 text-center">
+
+<h1 class="counter" data-target="24">0</h1>
+
+<p>Hours Support</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="py-5 bg-white">
+
+<div class="container">
+
+<div class="newsletter text-center">
+
+<h2>Subscribe Our Newsletter</h2>
+
+<p class="text-muted">
+
+Get latest medicine offers & healthcare tips directly in your inbox.
+
+</p>
+
+<form class="form-inline justify-content-center">
+
+<input type="email"
+
+class="form-control mr-2"
+
+placeholder="Enter Email"
+
+style="max-width:350px;height:50px;">
+
+<button class="btn btn-primary">
+
+Subscribe
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+<!-- ================= PREMIUM FOOTER ================= -->
+
+<footer style="background:#0d3b66;color:white;margin-top:80px;">
+
+    <div class="container py-5">
+
+        <div class="row">
+
+            <!-- Logo & About -->
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <img th:src="@{/images/logo.png}" height="60" class="mb-3">
+
+                <h4>Healthy Life Medical Store</h4>
+
+                <p style="color:#ddd;line-height:28px;">
+
+                    India's trusted online pharmacy providing genuine medicines,
+                    healthcare products and fast doorstep delivery.
+
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="col-lg-2 col-md-6 mb-4">
+
+                <h5 class="mb-4">Quick Links</h5>
+
+                <ul class="list-unstyled">
+
+                    <li><a th:href="@{/}" class="footer-link">Home</a></li>
+
+                    <li><a th:href="@{/shop}" class="footer-link">Shop</a></li>
+
+                    <li><a th:href="@{/cart}" class="footer-link">Cart</a></li>
+
+                    <li><a th:href="@{/login}" class="footer-link">Login</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Categories -->
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5 class="mb-4">Categories</h5>
+
+                <ul class="list-unstyled">
+
+                    <li><a href="#" class="footer-link">Pain Relief</a></li>
+
+                    <li><a href="#" class="footer-link">Diabetes Care</a></li>
+
+                    <li><a href="#" class="footer-link">Heart Care</a></li>
+
+                    <li><a href="#" class="footer-link">Vitamins</a></li>
+
+                    <li><a href="#" class="footer-link">Personal Care</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5 class="mb-4">Contact</h5>
+
+                <p><i class="fas fa-map-marker-alt text-warning"></i> Jabalpur, India</p>
+
+                <p><i class="fas fa-phone text-warning"></i> +91 9876543210</p>
+
+                <p><i class="fas fa-envelope text-warning"></i> support@healthylife.com</p>
+
+                <div class="mt-4">
+
+                    <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+
+                    <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#" class="social"><i class="fab fa-twitter"></i></a>
+
+                    <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr style="background:#ffffff33;">
+
+        <div class="text-center">
+
+            © 2026 Healthy Life Medical Store |
+            All Rights Reserved |
+            Made with ❤️ using Spring Boot & Thymeleaf
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Floating WhatsApp -->
+
+<a href="https://wa.me/919876543210"
+   target="_blank"
+   class="whatsapp-btn">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- Scroll To Top -->
+
+<button id="topBtn">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+
+
+
+<script>
+
+let btn = document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.body.scrollTop>300 || document.documentElement.scrollTop>300){
+
+btn.style.display="block";
+
+}else{
+
+btn.style.display="none";
+
+}
+
+}
+
+btn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+</script>
+
+
+
+<script>
+
+const counters=document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+counter.innerText='0';
+
+const updateCounter=()=>{
+
+const target=+counter.getAttribute("data-target");
+
+const c=+counter.innerText;
+
+const increment=target/200;
+
+if(c<target){
+
+counter.innerText=`${Math.ceil(c+increment)}`;
+
+setTimeout(updateCounter,15);
+
+}else{
+
+counter.innerText=target+"+";
+
+}
+
+}
+
+updateCounter();
+
+});
+
+</script>
+
+<!-- AI Chat Button -->
+<div id="chatIcon">
+    💬
+</div>
+
+<!-- Chat Box -->
+<div id="chatBox">
+
+    <div id="chatHeader">
+        Medical AI Assistant
+    </div>
+
+    <div id="chatMessages"></div>
+
+    <div style="display:flex;">
+        <input type="text" id="userMessage"
+               placeholder="Ask anything..."
+               style="flex:1;padding:10px;border:none;">
+
+        <button onclick="sendMessage()"
+                class="btn btn-primary">
+            Send
+        </button>
+    </div>
+
+</div>
+
+
+
+<script>
+
+document.getElementById("chatIcon").onclick=function(){
+
+    let box=document.getElementById("chatBox");
+
+    box.style.display=
+    box.style.display=="block"?"none":"block";
+
+}
+
+async function sendMessage(){
+
+let msg=document.getElementById("userMessage").value;
+
+if(msg=="") return;
+
+document.getElementById("chatMessages").innerHTML+=
+"<p><b>You:</b> "+msg+"</p>";
+
+let response=await fetch("/ai/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"text/plain"
+},
+
+body:msg
+
+});
+
+let data=await response.text();
+
+document.getElementById("chatMessages").innerHTML+=
+"<p><b>AI:</b> "+data+"</p>";
+
+document.getElementById("userMessage").value="";
+
+document.getElementById("chatMessages").scrollTop=
+document.getElementById("chatMessages").scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>

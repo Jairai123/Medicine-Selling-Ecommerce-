@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Medical Shop</title>
+
+<link rel="stylesheet"
+href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#eef5ff;
+animation:fade .7s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+/* NAVBAR */
+
+.navbar{
+
+background:linear-gradient(90deg,#0d6efd,#00c6ff)!important;
+
+padding:12px 25px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.navbar-brand img{
+
+transition:.4s;
+
+}
+
+.navbar-brand img:hover{
+
+transform:rotate(8deg) scale(1.1);
+
+}
+
+.nav-link{
+
+color:white!important;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.nav-link:hover{
+
+color:#ffe600!important;
+
+transform:translateY(-2px);
+
+}
+
+.search-box{
+
+width:420px;
+
+}
+
+.search-input{
+
+border-radius:30px 0 0 30px;
+
+}
+
+.search-btn{
+
+border-radius:0 30px 30px 0;
+
+}
+
+.badge{
+
+font-size:12px;
+
+padding:5px 8px;
+
+}
+
+.category-box{
+
+background:white;
+
+padding:20px;
+
+border-radius:15px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.list-group-item{
+
+border:none;
+
+margin-bottom:10px;
+
+border-radius:10px;
+
+transition:.3s;
+
+font-weight:500;
+
+}
+
+.list-group-item:hover{
+
+background:#0d6efd;
+
+color:white;
+
+transform:translateX(8px);
+
+}
+
+@media(max-width:992px){
+
+.search-box{
+
+width:100%;
+margin:15px 0;
+
+}
+
+}
+
+
+
+.product-card{
+
+transition:.4s;
+
+overflow:hidden;
+
+border-radius:18px;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+}
+
+.product-image{
+
+width:170px;
+
+height:170px;
+
+object-fit:contain;
+
+transition:.5s;
+
+}
+
+.product-card:hover .product-image{
+
+transform:scale(1.08) rotate(4deg);
+
+}
+
+.btn-primary{
+
+background:linear-gradient(45deg,#0d6efd,#00c6ff);
+
+border:none;
+
+border-radius:30px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 10px 20px rgba(13,110,253,.35);
+
+}
+
+
+
+.footer{
+
+margin-top:70px;
+
+background:linear-gradient(90deg,#0d6efd,#00c6ff);
+
+color:white;
+
+padding:45px 20px;
+
+}
+
+.footer h4,
+.footer h5{
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.footer a{
+
+color:white;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+.footer a:hover{
+
+color:#ffe600;
+
+padding-left:6px;
+
+}
+
+.footer hr{
+
+background:white;
+
+}
+
+@media(max-width:992px){
+
+.navbar-nav{
+
+text-align:center;
+
+}
+
+.nav-item{
+
+margin:8px 0;
+
+}
+
+.product-image{
+
+width:130px;
+
+height:130px;
+
+}
+
+h3{
+
+font-size:24px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.container{
+
+padding-left:15px;
+
+padding-right:15px;
+
+}
+
+.card{
+
+margin-bottom:20px;
+
+}
+
+.search-box{
+
+margin-top:15px;
+
+}
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+
+
+
+.hero-section{
+
+padding:70px 0;
+
+}
+
+.hero-section h1{
+
+font-size:55px;
+
+font-weight:700;
+
+}
+
+.hero-section p{
+
+font-size:20px;
+
+color:#555;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+
+50%{transform:translateY(-12px);}
+
+100%{transform:translateY(0);}
+
+}
+
+.product-card{
+
+border:none;
+border-radius:15px;
+box-shadow:0 6px 18px rgba(0,0,0,.08);
+transition:.3s;
+overflow:hidden;
+background:#fff;
+margin-bottom:20px;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-6px);
+box-shadow:0 12px 25px rgba(0,0,0,.15);
+
+}
+
+.product-card img{
+
+width:100%;
+height:140px;          /* Image chhoti */
+object-fit:contain;
+padding:12px;
+background:#fff;
+
+}
+
+.product-body{
+
+padding:12px;
+
+}
+
+.product-name{
+
+font-size:16px;
+font-weight:600;
+height:42px;
+overflow:hidden;
+
+}
+
+.product-price{
+
+font-size:20px;
+font-weight:bold;
+color:#0d6efd;
+margin:8px 0;
+
+}
+
+.buy-btn{
+
+border-radius:25px;
+font-size:14px;
+padding:8px;
+
+}
+
+.badge-stock{
+
+position:absolute;
+top:10px;
+right:10px;
+font-size:11px;
+padding:5px 10px;
+border-radius:20px;
+
+}
+
+@media(max-width:768px){
+
+.product-card img{
+
+height:110px;
+
+}
+
+.product-name{
+
+font-size:14px;
+
+}
+
+.product-price{
+
+font-size:18px;
+
+}
+
+}
+
+
+#result{
+
+font-size:18px;
+font-weight:600;
+
+}
+
+#symptom{
+
+height:50px;
+
+}
+
+.medicine-result{
+
+border-radius:18px;
+
+animation:showCard .5s;
+
+}
+
+@keyframes showCard{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.pill{
+
+width:80px;
+height:80px;
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:35px;
+color:white;
+margin:auto;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container-fluid">
+
+<a class="navbar-brand" th:href="@{/}">
+
+<img th:src="@{/images/logo.png}" height="55">
+
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-toggle="collapse"
+data-target="#navbarNav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse"
+id="navbarNav">
+
+<form class="form-inline mx-auto search-box"
+th:action="@{/search}"
+method="get">
+
+<div class="input-group w-100">
+
+<input class="form-control search-input"
+type="search"
+name="keyword"
+placeholder="Search Medicines..."
+required>
+
+<div class="input-group-append">
+
+<button class="btn btn-warning search-btn">
+
+<i class="fas fa-search"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<ul class="navbar-nav ml-auto">
+
+<li class="nav-item">
+
+	<a class="nav-link" th:href="@{/home}">
+	    <i class="fas fa-home"></i>
+	    Home
+	</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" th:href="@{/shop}">
+
+<i class="fas fa-store"></i>
+
+Shop
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" th:href="@{/cart}">
+
+<i class="fas fa-shopping-cart"></i>
+
+Cart
+
+<span class="badge badge-warning"
+
+th:text="${cartCount}">
+
+0
+
+</span>
+
+</a>
+
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/healthCalculator}">
+        <i class="fas fa-heartbeat"></i>
+        Health Calculator
+    </a>
+</li>
+
+<li class="nav-item"
+
+sec:authorize="isAnonymous()">
+
+<a class="nav-link"
+
+th:href="@{/login}">
+
+<i class="fas fa-sign-in-alt"></i>
+
+Login
+
+</a>
+
+</li>
+
+<li class="nav-item"
+
+sec:authorize="isAuthenticated()">
+
+<form th:action="@{/logout}"
+
+method="post"
+
+class="mb-0">
+
+
+
+<button type="submit"
+
+class="nav-link btn btn-link"
+
+style="background:none;border:none;color:white;">
+
+<i class="fas fa-sign-out-alt"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h1 class="display-4 font-weight-bold">
+
+                    Welcome to <span class="text-warning">MediCare</span>
+
+                </h1>
+
+                <p class="lead mt-4">
+
+                    Buy Genuine Medicines, Healthcare Products and Wellness Items at Best Prices.
+
+                </p>
+
+                <a th:href="@{/shop}" class="btn btn-warning btn-lg mt-3">
+
+                    <i class="fas fa-shopping-basket"></i>
+
+                    Shop Now
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <img th:src="@{/images/home.png}"
+
+                     style="max-width:100%;animation:float 3s infinite;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="card shadow-lg border-0 rounded-lg p-4">
+
+<h2 class="text-center text-primary mb-4">
+
+🩺 AI Symptom Checker
+
+</h2>
+
+<p class="text-center text-muted">
+
+Select your symptoms and get medicine suggestions.
+
+</p>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label>Symptom</label>
+
+<select id="symptom" class="form-control">
+
+<option value="">Choose Symptom</option>
+
+<option>Fever</option>
+
+<option>Headache</option>
+
+<option>Cough</option>
+
+<option>Cold</option>
+
+<option>Stomach Pain</option>
+
+<option>Body Pain</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4 d-flex align-items-end">
+
+<button onclick="checkMedicine()" class="btn btn-primary btn-block">
+
+🔍 Check Medicine
+
+</button>
+
+</div>
+
+</div>
+
+<div id="result" class="mt-4"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="container mt-5">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="category-box">
+
+<h4 class="mb-4">
+
+<i class="fas fa-list"></i>
+
+Categories
+
+</h4>
+
+<div class="list-group">
+
+<a th:href="@{/shop}"
+
+class="list-group-item">
+
+All Products
+
+</a>
+
+<a class="list-group-item"
+
+th:each="category:${categories}"
+
+th:text="${category.name}"
+
+th:href="@{/shop/category/{id}(id=${category.id})}">
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+   
+<!--------- PRODUCT SECTION ---------->
+
+<div class="col-md-9">
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4"
+             th:each="product : ${products}">
+
+            <div class="card h-100 shadow border-0 rounded-lg product-card">
+
+                <div class="text-center pt-3">
+
+                    <img class="product-image"
+                         th:src="@{/productImages/{imageName}(imageName=${product.imageName})}"
+                         th:alt="${product.name}">
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h5 class="font-weight-bold"
+                        th:text="${product.name}">
+                    </h5>
+
+                    <h3 class="text-success font-weight-bold mt-3">
+
+                        ₹ <span th:text="${product.price}"></span>
+
+                    </h3>
+
+                    <p class="text-muted mt-3"
+                       th:text="${product.description}">
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white border-0 text-center pb-4">
+
+                    <a th:href="@{/shop/viewproduct/{id}(id=${product.id})}"
+                       class="btn btn-primary px-4">
+
+                        <i class="fas fa-eye"></i>
+
+                        View Product
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(products)}"
+         class="alert alert-info text-center mt-4">
+
+        <i class="fas fa-info-circle"></i>
+
+        No products available.
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<footer class="footer mt-5">
+
+    <div class="container">
+
+        <div class="row text-center text-md-left">
+
+            <div class="col-md-4 mb-4">
+
+                <h4>
+                    <i class="fas fa-clinic-medical"></i>
+                    MediCare
+                </h4>
+
+                <p>
+                    Trusted Online Medical Store with genuine medicines,
+                    healthcare products and fast delivery.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <p><a th:href="@{/}">Home</a></p>
+
+                <p><a th:href="@{/shop}">Shop</a></p>
+
+                <p><a th:href="@{/cart}">Cart</a></p>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+
+                <h5>Contact</h5>
+
+                <p>
+
+                    <i class="fas fa-phone"></i>
+
+                    +91 9876543210
+
+                </p>
+
+                <p>
+
+                    <i class="fas fa-envelope"></i>
+
+                    support@medicare.com
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            © 2026 MediCare Medical Store | Made with ❤️ by Raii Sahab
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap and dependencies scripts -->
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+        crossorigin="anonymous"></script>
+		
+		
+		
+		
+		<script>
+		function checkMedicine(){
+
+		let symptom=document.getElementById("symptom").value;
+		let result=document.getElementById("result");
+
+		let data={
+
+		"Fever":{
+		name:"Paracetamol 650",
+		price:"₹45",
+		desc:"Used for fever and mild pain.",
+		color:"#28a745"
+		},
+
+		"Headache":{
+		name:"Dolo 650",
+		price:"₹35",
+		desc:"Relieves headache and fever.",
+		color:"#0d6efd"
+		},
+
+		"Cough":{
+		name:"Benadryl Syrup",
+		price:"₹95",
+		desc:"Provides relief from cough.",
+		color:"#fd7e14"
+		},
+
+		"Cold":{
+		name:"Cetirizine",
+		price:"₹40",
+		desc:"Helps with cold and allergy symptoms.",
+		color:"#6f42c1"
+		},
+
+		"Body Pain":{
+		name:"Combiflam",
+		price:"₹65",
+		desc:"Effective for body pain.",
+		color:"#dc3545"
+		},
+
+		"Stomach Pain":{
+		name:"Digene",
+		price:"₹110",
+		desc:"Relief from acidity and stomach discomfort.",
+		color:"#20c997"
+		}
+
+		};
+
+		if(symptom==""){
+
+		result.innerHTML="<div class='alert alert-danger'>Please select a symptom.</div>";
+		return;
+
+		}
+
+		let m=data[symptom];
+
+		result.innerHTML=`
+
+		<div class="card shadow border-0 mt-4 medicine-result">
+
+		<div class="card-body">
+
+		<div class="row align-items-center">
+
+		<div class="col-md-2 text-center">
+
+		<div class="pill" style="background:${m.color}">
+		💊
+		</div>
+
+		</div>
+
+		<div class="col-md-7">
+
+		<h4>${m.name}</h4>
+
+		<p>${m.desc}</p>
+
+		<h5 class="text-success">${m.price}</h5>
+
+		</div>
+
+		<div class="col-md-3 text-center">
+
+		<a href="/shop" class="btn btn-primary btn-block">
+
+		View Medicines
+
+		</a>
+
+		</div>
+
+		</div>
+
+		</div>
+
+		</div>
+
+		`;
+
+		}
+		</script>
+		
+		
+
+</body>
+</html>
+
+
+
+
+
